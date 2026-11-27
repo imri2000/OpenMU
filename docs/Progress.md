@@ -125,6 +125,10 @@ complexity and effort). Complexity 0 means we wont implement it.
 |   - *Leave gens request* | 0xF803            |      |          |                                               |
 |   - *Gens reward request* | 0xF809            |      |          |                                               |
 |   - *Gens ranking request* | 0xF80B            |      |          | Answered with the gens info of the player (0xF807) |
+| *Voice chat*                | 0xF5              | 100%     | 5          | Custom messages of OpenMU for the open source client |
+|   - *Voice channel join request* | 0xF50E            |      |          | Answered with a voice channel join result (0xF50F) |
+|   - *Voice channel leave request* | 0xF510            |      |          | Answered with a voice channel join result (0xF50F) |
+|   - *Voice data* | 0xF512            |      |          | Relayed to the other members of the channel (0xF513) |
 | *Hit*                         | 0x11      | 100%     | 10         |                                               |
 | *Teleport*                    | 0x15 | 100%     | 2          |                                               |
 | *Walk*                        | 0xD4     | 100%     | 10         |                                               |
