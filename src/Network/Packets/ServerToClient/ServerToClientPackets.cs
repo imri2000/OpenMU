@@ -35366,6 +35366,371 @@ public readonly struct RoundTripResponse
 
 
 /// <summary>
+/// Is sent by the server when: After the player requested to join or to leave a voice channel.
+/// Causes reaction on client side: The client shows the voice channel the player is in, or why he couldn't join it.
+/// </summary>
+public readonly struct VoiceChannelJoinResult
+{
+    /// <summary>
+    /// The result of a request to join or to leave a voice channel.
+    /// </summary>
+    public enum VoiceChannelJoinResultType
+    {
+        /// <summary>
+        /// The player is in the channel now.
+        /// </summary>
+            Joined = 0,
+
+        /// <summary>
+        /// The player isn't in the channel anymore.
+        /// </summary>
+            Left = 1,
+
+        /// <summary>
+        /// The voice chat isn't available on this server.
+        /// </summary>
+            NotAvailable = 2,
+
+        /// <summary>
+        /// The channel has as many members as the server allows.
+        /// </summary>
+            ChannelFull = 3,
+
+        /// <summary>
+        /// The name is too short, or contains characters which aren't allowed.
+        /// </summary>
+            InvalidName = 4,
+    }
+
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="VoiceChannelJoinResult"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public VoiceChannelJoinResult(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="VoiceChannelJoinResult"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private VoiceChannelJoinResult(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (byte)Math.Min(data.Length, Length);
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC1;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF5;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x0F;
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 25;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C1HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the result.
+    /// </summary>
+    public VoiceChannelJoinResult.VoiceChannelJoinResultType Result
+    {
+        get => (VoiceChannelJoinResultType)this._data.Span[4];
+        set => this._data.Span[4] = (byte)value;
+    }
+
+    /// <summary>
+    /// Gets or sets the name of the voice channel which the result is about.
+    /// </summary>
+    public string ChannelName
+    {
+        get => this._data.Span.ExtractString(5, 20, System.Text.Encoding.UTF8);
+        set => this._data.Slice(5, 20).Span.WriteString(value, System.Text.Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="VoiceChannelJoinResult"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator VoiceChannelJoinResult(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="VoiceChannelJoinResult"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(VoiceChannelJoinResult packet) => packet._data; 
+}
+
+
+/// <summary>
+/// Is sent by the server when: After the player joined a voice channel, and whenever a player joined or left the channel of the player.
+/// Causes reaction on client side: The client replaces its list of the members of the channel, so that it can show who is in the channel and who is speaking.
+/// </summary>
+public readonly struct VoiceChannelMembers
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="VoiceChannelMembers"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public VoiceChannelMembers(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="VoiceChannelMembers"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private VoiceChannelMembers(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (ushort)data.Length;
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC2;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF5;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x11;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C2HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the member count.
+    /// </summary>
+    public byte MemberCount
+    {
+        get => this._data.Span[5];
+        set => this._data.Span[5] = value;
+    }
+
+    /// <summary>
+    /// Gets the <see cref="VoiceChannelMember"/> of the specified index.
+    /// </summary>
+        public VoiceChannelMember this[int index] => new (this._data.Slice(6 + index * VoiceChannelMember.Length));
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="VoiceChannelMembers"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator VoiceChannelMembers(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="VoiceChannelMembers"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(VoiceChannelMembers packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified count of <see cref="VoiceChannelMember"/>.
+    /// </summary>
+    /// <param name="membersCount">The count of <see cref="VoiceChannelMember"/> from which the size will be calculated.</param>
+        
+    public static int GetRequiredSize(int membersCount) => membersCount * VoiceChannelMember.Length + 6;
+
+
+/// <summary>
+/// A member of a voice channel..
+/// </summary>
+public readonly struct VoiceChannelMember
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="VoiceChannelMember"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public VoiceChannelMember(Memory<byte> data)
+    {
+        this._data = data;
+    }
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 12;
+
+    /// <summary>
+    /// Gets or sets the id of the member, which identifies the speaker of VoiceData.
+    /// </summary>
+    public ushort Id
+    {
+        get => ReadUInt16LittleEndian(this._data.Span);
+        set => WriteUInt16LittleEndian(this._data.Span, value);
+    }
+
+    /// <summary>
+    /// Gets or sets the name of the character of the member.
+    /// </summary>
+    public string Name
+    {
+        get => this._data.Span.ExtractString(2, 10, System.Text.Encoding.UTF8);
+        set => this._data.Slice(2, 10).Span.WriteString(value, System.Text.Encoding.UTF8);
+    }
+}
+}
+
+
+/// <summary>
+/// Is sent by the server when: Another member of the voice channel of the player speaks.
+/// Causes reaction on client side: The client decodes the audio and plays it.
+/// </summary>
+public readonly struct VoiceData
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="VoiceData"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public VoiceData(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="VoiceData"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private VoiceData(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (ushort)data.Length;
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC2;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF5;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x13;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C2HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the id of the speaking member, as in VoiceChannelMembers.
+    /// </summary>
+    public ushort SpeakerId
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[5..]);
+        set => WriteUInt16LittleEndian(this._data.Span[5..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the number of the message of the speaker, as he sent it.
+    /// </summary>
+    public ushort Sequence
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[7..]);
+        set => WriteUInt16LittleEndian(this._data.Span[7..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the encoded audio, as the speaker sent it: one or more Opus frames, each prefixed by a byte with its length.
+    /// </summary>
+    public Span<byte> OpusData
+    {
+        get => this._data.Slice(9).Span;
+    }
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="VoiceData"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator VoiceData(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="VoiceData"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(VoiceData packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified length of <see cref="OpusData"/>.
+    /// </summary>
+    /// <param name="opusDataLength">The length in bytes of <see cref="OpusData"/> on which the required size depends.</param>
+        
+    public static int GetRequiredSize(int opusDataLength) => opusDataLength + 9;
+}
+
+
+/// <summary>
 /// Is sent by the server when: A message was written outside of the game, e.g. in a Discord channel which is bound to the chat of a guild, an alliance or the world chat. It's only sent to clients which requested the DiscordIntegrationInfo before; other clients get it as normal chat message, with a prefix in front of the sender.
 /// Causes reaction on client side: The client shows the message in the chat of its scope, marked with its source, so that it can't be mistaken for a message of a character.
 /// </summary>

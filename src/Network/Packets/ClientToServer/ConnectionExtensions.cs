@@ -5755,6 +5755,89 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="VoiceChannelJoinRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="channelName">The name of the voice channel. Names are compared without regard to case.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player wants to join a voice channel by its name, e.g. with the voice chat dialog. A player is in at most one voice channel; joining another one leaves the previous one.
+    /// Causes reaction on server side: The server adds the player to the channel, creating it when it doesn't exist yet, and answers with a VoiceChannelJoinResult. When the player joined, all members of the channel get a VoiceChannelMembers message.
+    /// </remarks>
+    public static async ValueTask SendVoiceChannelJoinRequestAsync(this IConnection? connection, string @channelName)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = VoiceChannelJoinRequestRef.Length;
+            var packet = new VoiceChannelJoinRequestRef(connection.Output.GetSpan(length)[..length]);
+            packet.ChannelName = @channelName;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="VoiceChannelLeaveRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player wants to leave the voice channel he's in.
+    /// Causes reaction on server side: The server removes the player from the channel and answers with a VoiceChannelJoinResult with the result Left. The remaining members get a VoiceChannelMembers message.
+    /// </remarks>
+    public static async ValueTask SendVoiceChannelLeaveRequestAsync(this IConnection? connection)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = VoiceChannelLeaveRequestRef.Length;
+            var packet = new VoiceChannelLeaveRequestRef(connection.Output.GetSpan(length)[..length]);
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="VoiceDataSend" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="sequence">The number of this message, counting up by one for each message of the speaker, so that the listeners can bring the audio into order and notice losses.</param>
+    /// <param name="opusData">The encoded audio: one or more Opus frames, each prefixed by a byte with its length. The server doesn't look into it.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player speaks in the voice channel he's in, e.g. while he holds the push-to-talk key. It's usually sent every 20 or 40 milliseconds.
+    /// Causes reaction on server side: The server relays the data unchanged as VoiceData to all other members of the channel. It drops the data when the player isn't in a channel, or sends more than the server allows.
+    /// </remarks>
+    public static async ValueTask SendVoiceDataSendAsync(this IConnection? connection, ushort @sequence, Memory<byte> @opusData)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = VoiceDataSendRef.GetRequiredSize(opusData.Length);
+            var packet = new VoiceDataSendRef(connection.Output.GetSpan(length)[..length]);
+            packet.Sequence = @sequence;
+            @opusData.Span.CopyTo(packet.OpusData);
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="CharacterRenameRequest" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>

@@ -7301,6 +7301,58 @@ public class PacketStructureTests
     }
 
     /// <summary>
+    /// Tests the packet size calculation for VoiceChannelJoinResult.
+    /// </summary>
+    [Test]
+    public void VoiceChannelJoinResult_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 25;
+        var actualLength = VoiceChannelJoinResultRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'Result' boundary
+        Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Result' exceeds packet boundary");
+        
+        // Validate field 'ChannelName' boundary
+        Assert.That(5 + 20, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'ChannelName' exceeds packet boundary");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for VoiceChannelMembers.
+    /// </summary>
+    [Test]
+    public void VoiceChannelMembers_PacketSizeValidation()
+    {
+        // Basic packet validation
+        // Validate header type and field boundaries
+        
+        // Field 'MemberCount' starts at index 5 with size 1
+        Assert.That(5, Is.GreaterThanOrEqualTo(0), 
+            "Field 'MemberCount' has invalid negative index");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for VoiceData.
+    /// </summary>
+    [Test]
+    public void VoiceData_PacketSizeValidation()
+    {
+        // Variable-length packet validation
+        // Test GetRequiredSize method with sample data
+        const int testBinaryLength = 10;
+        var calculatedSize = VoiceDataRef.GetRequiredSize(testBinaryLength);
+        var expectedMinSize = testBinaryLength + 9;
+        
+        Assert.That(calculatedSize, Is.GreaterThanOrEqualTo(expectedMinSize), 
+            "GetRequiredSize calculation incorrect for binary field");
+    }
+
+    /// <summary>
     /// Tests the packet size calculation for ExternalChatMessage.
     /// </summary>
     [Test]

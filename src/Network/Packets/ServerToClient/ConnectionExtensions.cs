@@ -7266,6 +7266,68 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="VoiceChannelJoinResult" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="result">The result.</param>
+    /// <param name="channelName">The name of the voice channel which the result is about.</param>
+    /// <remarks>
+    /// Is sent by the server when: After the player requested to join or to leave a voice channel.
+    /// Causes reaction on client side: The client shows the voice channel the player is in, or why he couldn't join it.
+    /// </remarks>
+    public static async ValueTask SendVoiceChannelJoinResultAsync(this IConnection? connection, VoiceChannelJoinResult.VoiceChannelJoinResultType @result, string @channelName)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = VoiceChannelJoinResultRef.Length;
+            var packet = new VoiceChannelJoinResultRef(connection.Output.GetSpan(length)[..length]);
+            packet.Result = @result;
+            packet.ChannelName = @channelName;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="VoiceData" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="speakerId">The id of the speaking member, as in VoiceChannelMembers.</param>
+    /// <param name="sequence">The number of the message of the speaker, as he sent it.</param>
+    /// <param name="opusData">The encoded audio, as the speaker sent it: one or more Opus frames, each prefixed by a byte with its length.</param>
+    /// <remarks>
+    /// Is sent by the server when: Another member of the voice channel of the player speaks.
+    /// Causes reaction on client side: The client decodes the audio and plays it.
+    /// </remarks>
+    public static async ValueTask SendVoiceDataAsync(this IConnection? connection, ushort @speakerId, ushort @sequence, Memory<byte> @opusData)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = VoiceDataRef.GetRequiredSize(opusData.Length);
+            var packet = new VoiceDataRef(connection.Output.GetSpan(length)[..length]);
+            packet.SpeakerId = @speakerId;
+            packet.Sequence = @sequence;
+            @opusData.Span.CopyTo(packet.OpusData);
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="ExternalChatMessage" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>

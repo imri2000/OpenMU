@@ -4063,6 +4063,54 @@ public class PacketStructureTests
     }
 
     /// <summary>
+    /// Tests the packet size calculation for VoiceChannelJoinRequest.
+    /// </summary>
+    [Test]
+    public void VoiceChannelJoinRequest_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 24;
+        var actualLength = VoiceChannelJoinRequestRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'ChannelName' boundary
+        Assert.That(4 + 20, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'ChannelName' exceeds packet boundary");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for VoiceChannelLeaveRequest.
+    /// </summary>
+    [Test]
+    public void VoiceChannelLeaveRequest_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 4;
+        var actualLength = VoiceChannelLeaveRequestRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for VoiceDataSend.
+    /// </summary>
+    [Test]
+    public void VoiceDataSend_PacketSizeValidation()
+    {
+        // Variable-length packet validation
+        // Test GetRequiredSize method with sample data
+        const int testBinaryLength = 10;
+        var calculatedSize = VoiceDataSendRef.GetRequiredSize(testBinaryLength);
+        var expectedMinSize = testBinaryLength + 7;
+        
+        Assert.That(calculatedSize, Is.GreaterThanOrEqualTo(expectedMinSize), 
+            "GetRequiredSize calculation incorrect for binary field");
+    }
+
+    /// <summary>
     /// Tests the packet size calculation for CharacterRenameRequest.
     /// </summary>
     [Test]

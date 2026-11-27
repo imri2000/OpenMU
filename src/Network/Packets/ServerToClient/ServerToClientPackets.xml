@@ -12975,6 +12975,139 @@
       </Fields>
     </Packet>
     <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>0F</SubCode>
+      <Name>VoiceChannelJoinResult</Name>
+      <Length>25</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>After the player requested to join or to leave a voice channel.</SentWhen>
+      <CausedReaction>The client shows the voice channel the player is in, or why he couldn't join it.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Enum</Type>
+          <TypeName>VoiceChannelJoinResultType</TypeName>
+          <Name>Result</Name>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>String</Type>
+          <Name>ChannelName</Name>
+          <Length>20</Length>
+          <Description>The name of the voice channel which the result is about.</Description>
+        </Field>
+      </Fields>
+      <Enums>
+        <Enum>
+          <Name>VoiceChannelJoinResultType</Name>
+          <Description>The result of a request to join or to leave a voice channel.</Description>
+          <Values>
+            <EnumValue>
+              <Name>Joined</Name>
+              <Description>The player is in the channel now.</Description>
+              <Value>0</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Left</Name>
+              <Description>The player isn't in the channel anymore.</Description>
+              <Value>1</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>NotAvailable</Name>
+              <Description>The voice chat isn't available on this server.</Description>
+              <Value>2</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>ChannelFull</Name>
+              <Description>The channel has as many members as the server allows.</Description>
+              <Value>3</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>InvalidName</Name>
+              <Description>The name is too short, or contains characters which aren't allowed.</Description>
+              <Value>4</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+      </Enums>
+    </Packet>
+    <Packet>
+      <HeaderType>C2HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>11</SubCode>
+      <Name>VoiceChannelMembers</Name>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>After the player joined a voice channel, and whenever a player joined or left the channel of the player.</SentWhen>
+      <CausedReaction>The client replaces its list of the members of the channel, so that it can show who is in the channel and who is speaking.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>5</Index>
+          <Type>Byte</Type>
+          <Name>MemberCount</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Structure[]</Type>
+          <TypeName>VoiceChannelMember</TypeName>
+          <Name>Members</Name>
+          <ItemCountField>MemberCount</ItemCountField>
+          <Description>All members of the channel, including the player himself.</Description>
+        </Field>
+      </Fields>
+      <Structures>
+        <Structure>
+          <Name>VoiceChannelMember</Name>
+          <Description>A member of a voice channel.</Description>
+          <Length>12</Length>
+          <Fields>
+            <Field>
+              <Index>0</Index>
+              <Type>ShortLittleEndian</Type>
+              <Name>Id</Name>
+              <Description>The id of the member, which identifies the speaker of VoiceData.</Description>
+            </Field>
+            <Field>
+              <Index>2</Index>
+              <Type>String</Type>
+              <Name>Name</Name>
+              <Length>10</Length>
+              <Description>The name of the character of the member.</Description>
+            </Field>
+          </Fields>
+        </Structure>
+      </Structures>
+    </Packet>
+    <Packet>
+      <HeaderType>C2HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>13</SubCode>
+      <Name>VoiceData</Name>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>Another member of the voice channel of the player speaks.</SentWhen>
+      <CausedReaction>The client decodes the audio and plays it.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>5</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>SpeakerId</Name>
+          <Description>The id of the speaking member, as in VoiceChannelMembers.</Description>
+        </Field>
+        <Field>
+          <Index>7</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>Sequence</Name>
+          <Description>The number of the message of the speaker, as he sent it.</Description>
+        </Field>
+        <Field>
+          <Index>9</Index>
+          <Type>Binary</Type>
+          <Name>OpusData</Name>
+          <Description>The encoded audio, as the speaker sent it: one or more Opus frames, each prefixed by a byte with its length.</Description>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
       <HeaderType>C2HeaderWithSubCode</HeaderType>
       <Code>F5</Code>
       <SubCode>07</SubCode>

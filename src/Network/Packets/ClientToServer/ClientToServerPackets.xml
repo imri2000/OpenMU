@@ -4416,6 +4416,62 @@
         </Field>
       </Fields>
     </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>0E</SubCode>
+      <Name>VoiceChannelJoinRequest</Name>
+      <Caption>Voice channel join request</Caption>
+      <Length>24</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player wants to join a voice channel by its name, e.g. with the voice chat dialog. A player is in at most one voice channel; joining another one leaves the previous one.</SentWhen>
+      <CausedReaction>The server adds the player to the channel, creating it when it doesn't exist yet, and answers with a VoiceChannelJoinResult. When the player joined, all members of the channel get a VoiceChannelMembers message.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>String</Type>
+          <Name>ChannelName</Name>
+          <Length>20</Length>
+          <Description>The name of the voice channel. Names are compared without regard to case.</Description>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>10</SubCode>
+      <Name>VoiceChannelLeaveRequest</Name>
+      <Caption>Voice channel leave request</Caption>
+      <Length>4</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player wants to leave the voice channel he's in.</SentWhen>
+      <CausedReaction>The server removes the player from the channel and answers with a VoiceChannelJoinResult with the result Left. The remaining members get a VoiceChannelMembers message.</CausedReaction>
+      <Fields />
+    </Packet>
+    <Packet>
+      <HeaderType>C2HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>12</SubCode>
+      <Name>VoiceDataSend</Name>
+      <Caption>Voice data</Caption>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player speaks in the voice channel he's in, e.g. while he holds the push-to-talk key. It's usually sent every 20 or 40 milliseconds.</SentWhen>
+      <CausedReaction>The server relays the data unchanged as VoiceData to all other members of the channel. It drops the data when the player isn't in a channel, or sends more than the server allows.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>5</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>Sequence</Name>
+          <Description>The number of this message, counting up by one for each message of the speaker, so that the listeners can bring the audio into order and notice losses.</Description>
+        </Field>
+        <Field>
+          <Index>7</Index>
+          <Type>Binary</Type>
+          <Name>OpusData</Name>
+          <Description>The encoded audio: one or more Opus frames, each prefixed by a byte with its length. The server doesn't look into it.</Description>
+        </Field>
+      </Fields>
+    </Packet>
   <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
       <Code>F3</Code>
