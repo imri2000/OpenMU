@@ -8267,5 +8267,77 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("WhisperedChatMessageHandlerPlugIn_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Voice chat view.
+        /// </summary>
+        public static string VoiceChatViewPlugIn_Name {
+            get {
+                return ResourceManager.GetString("VoiceChatViewPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends the results of joining and leaving voice channels, their member lists and the audio of the other members to the game client..
+        /// </summary>
+        public static string VoiceChatViewPlugIn_Description {
+            get {
+                return ResourceManager.GetString("VoiceChatViewPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Voice channel join request handler.
+        /// </summary>
+        public static string VoiceChannelJoinRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("VoiceChannelJoinRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the request of a player to join a voice channel by its name..
+        /// </summary>
+        public static string VoiceChannelJoinRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("VoiceChannelJoinRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Voice channel leave request handler.
+        /// </summary>
+        public static string VoiceChannelLeaveRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("VoiceChannelLeaveRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the request of a player to leave his voice channel..
+        /// </summary>
+        public static string VoiceChannelLeaveRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("VoiceChannelLeaveRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Voice data handler.
+        /// </summary>
+        public static string VoiceDataSendHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("VoiceDataSendHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the audio which a player speaks in his voice channel, and relays it to the other members..
+        /// </summary>
+        public static string VoiceDataSendHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("VoiceDataSendHandlerPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

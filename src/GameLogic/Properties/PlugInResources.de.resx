@@ -2133,4 +2133,34 @@
   <data name="TalismanOfMobilityConsumeHandlerPlugIn_Description" xml:space="preserve">
     <value>Plugin, das den Talisman der Mobilität verarbeitet. Die erste Benutzung speichert den Ort des Charakters, die zweite versetzt ihn an den gespeicherten Ort zurück.</value>
   </data>
+  <data name="VoiceChatFeaturePlugIn_Name" xml:space="preserve">
+    <value>Sprachchat</value>
+  </data>
+  <data name="VoiceChatFeaturePlugIn_Description" xml:space="preserve">
+    <value>Lässt Spieler von Game-Clients, die es unterstützen, in benannten Sprachkanälen miteinander sprechen, egal wo sie auf dem Game-Server sind. Der Server leitet die Sprache eines Sprechers an die anderen Mitglieder seines Kanals weiter.</value>
+  </data>
+  <data name="VoiceChatConfiguration_MaximumMembersPerChannel_Name" xml:space="preserve">
+    <value>Maximale Mitglieder pro Kanal</value>
+  </data>
+  <data name="VoiceChatConfiguration_MaximumMembersPerChannel_Description" xml:space="preserve">
+    <value>Die maximale Anzahl Spieler in einem Sprachkanal (1 bis 255). Jede Nachricht eines Sprechers wird an alle anderen Mitglieder gesendet, daher wächst der Datenverkehr schnell mit den Mitgliedern.</value>
+  </data>
+  <data name="VoiceChatConfiguration_MinimumChannelNameLength_Name" xml:space="preserve">
+    <value>Minimale Länge des Kanalnamens</value>
+  </data>
+  <data name="VoiceChatConfiguration_MinimumChannelNameLength_Description" xml:space="preserve">
+    <value>Die minimale Anzahl Zeichen des Namens eines Sprachkanals.</value>
+  </data>
+  <data name="VoiceChatConfiguration_MaximumMessageSize_Name" xml:space="preserve">
+    <value>Maximale Nachrichtengröße</value>
+  </data>
+  <data name="VoiceChatConfiguration_MaximumMessageSize_Description" xml:space="preserve">
+    <value>Die maximale Anzahl Bytes kodierter Sprache in einer Sprachnachricht. Größere Nachrichten werden verworfen.</value>
+  </data>
+  <data name="VoiceChatConfiguration_MaximumBytesPerSecond_Name" xml:space="preserve">
+    <value>Maximale Bytes pro Sekunde</value>
+  </data>
+  <data name="VoiceChatConfiguration_MaximumBytesPerSecond_Description" xml:space="preserve">
+    <value>Die maximale Anzahl Bytes kodierter Sprache pro Sekunde, die ein Sprecher senden darf. Was darüber liegt, wird verworfen. 8000 Bytes sind 64 kbit/s, deutlich mehr als eine Stimme braucht.</value>
+  </data>
 </root>

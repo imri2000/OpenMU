@@ -2739,4 +2739,28 @@
   <data name="InventoryItemUseChangedPlugIn_Description" xml:space="preserve">
     <value>Die Standardimplementierung von IInventoryItemUseChangedPlugIn, die alles mit spezifischen Datenpaketen an den Spielclient weiterleitet.</value>
   </data>
+  <data name="VoiceChatViewPlugIn_Name" xml:space="preserve">
+    <value>Sprachchat-Ansicht</value>
+  </data>
+  <data name="VoiceChatViewPlugIn_Description" xml:space="preserve">
+    <value>Sendet die Ergebnisse des Betretens und Verlassens von Sprachkanälen, ihre Mitgliederlisten und die Sprache der anderen Mitglieder an den Game-Client.</value>
+  </data>
+  <data name="VoiceChannelJoinRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Handler für Anfragen zum Betreten eines Sprachkanals</value>
+  </data>
+  <data name="VoiceChannelJoinRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Anfrage eines Spielers, einen Sprachkanal anhand seines Namens zu betreten.</value>
+  </data>
+  <data name="VoiceChannelLeaveRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Handler für Anfragen zum Verlassen eines Sprachkanals</value>
+  </data>
+  <data name="VoiceChannelLeaveRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Anfrage eines Spielers, seinen Sprachkanal zu verlassen.</value>
+  </data>
+  <data name="VoiceDataSendHandlerPlugIn_Name" xml:space="preserve">
+    <value>Handler für Sprachdaten</value>
+  </data>
+  <data name="VoiceDataSendHandlerPlugIn_Description" xml:space="preserve">
+    <value>Verarbeitet die Sprache, die ein Spieler in seinem Sprachkanal spricht, und leitet sie an die anderen Mitglieder weiter.</value>
+  </data>
 </root>

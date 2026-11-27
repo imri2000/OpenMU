@@ -2327,4 +2327,34 @@
   <data name="TalismanOfMobilityConsumeHandlerPlugIn_Description" xml:space="preserve">
     <value>Plugin which handles the Talisman of Mobility. The first usage saves the place of the character, the second one warps it back to the saved place.</value>
   </data>
+  <data name="VoiceChatFeaturePlugIn_Name" xml:space="preserve">
+    <value>Voice chat</value>
+  </data>
+  <data name="VoiceChatFeaturePlugIn_Description" xml:space="preserve">
+    <value>Lets players of game clients which support it talk with each other in named voice channels, wherever they are on the game server. The server relays the audio of a speaker to the other members of his channel.</value>
+  </data>
+  <data name="VoiceChatConfiguration_MaximumMembersPerChannel_Name" xml:space="preserve">
+    <value>Maximum members per channel</value>
+  </data>
+  <data name="VoiceChatConfiguration_MaximumMembersPerChannel_Description" xml:space="preserve">
+    <value>The maximum number of players in one voice channel (1 to 255). Every message of a speaker is sent to all other members, so the traffic grows quickly with the members.</value>
+  </data>
+  <data name="VoiceChatConfiguration_MinimumChannelNameLength_Name" xml:space="preserve">
+    <value>Minimum channel name length</value>
+  </data>
+  <data name="VoiceChatConfiguration_MinimumChannelNameLength_Description" xml:space="preserve">
+    <value>The minimum number of characters of the name of a voice channel.</value>
+  </data>
+  <data name="VoiceChatConfiguration_MaximumMessageSize_Name" xml:space="preserve">
+    <value>Maximum message size</value>
+  </data>
+  <data name="VoiceChatConfiguration_MaximumMessageSize_Description" xml:space="preserve">
+    <value>The maximum number of bytes of encoded audio in one voice message. Bigger messages are dropped.</value>
+  </data>
+  <data name="VoiceChatConfiguration_MaximumBytesPerSecond_Name" xml:space="preserve">
+    <value>Maximum bytes per second</value>
+  </data>
+  <data name="VoiceChatConfiguration_MaximumBytesPerSecond_Description" xml:space="preserve">
+    <value>The maximum number of bytes of encoded audio per second which one speaker may send. What is above is dropped. 8000 bytes are 64 kbit/s, well above what a voice needs.</value>
+  </data>
 </root>

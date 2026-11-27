@@ -9084,5 +9084,35 @@ namespace MUnique.OpenMU.GameLogic.Properties {
 
         /// <summary>Gets the localized TalismanOfMobilityConsumeHandlerPlugIn_Name text.</summary>
         public static string TalismanOfMobilityConsumeHandlerPlugIn_Name => ResourceManager.GetString("TalismanOfMobilityConsumeHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized VoiceChatFeaturePlugIn_Name text.</summary>
+        public static string VoiceChatFeaturePlugIn_Name => ResourceManager.GetString("VoiceChatFeaturePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized VoiceChatFeaturePlugIn_Description text.</summary>
+        public static string VoiceChatFeaturePlugIn_Description => ResourceManager.GetString("VoiceChatFeaturePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized VoiceChatConfiguration_MaximumMembersPerChannel_Name text.</summary>
+        public static string VoiceChatConfiguration_MaximumMembersPerChannel_Name => ResourceManager.GetString("VoiceChatConfiguration_MaximumMembersPerChannel_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized VoiceChatConfiguration_MaximumMembersPerChannel_Description text.</summary>
+        public static string VoiceChatConfiguration_MaximumMembersPerChannel_Description => ResourceManager.GetString("VoiceChatConfiguration_MaximumMembersPerChannel_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized VoiceChatConfiguration_MinimumChannelNameLength_Name text.</summary>
+        public static string VoiceChatConfiguration_MinimumChannelNameLength_Name => ResourceManager.GetString("VoiceChatConfiguration_MinimumChannelNameLength_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized VoiceChatConfiguration_MinimumChannelNameLength_Description text.</summary>
+        public static string VoiceChatConfiguration_MinimumChannelNameLength_Description => ResourceManager.GetString("VoiceChatConfiguration_MinimumChannelNameLength_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized VoiceChatConfiguration_MaximumMessageSize_Name text.</summary>
+        public static string VoiceChatConfiguration_MaximumMessageSize_Name => ResourceManager.GetString("VoiceChatConfiguration_MaximumMessageSize_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized VoiceChatConfiguration_MaximumMessageSize_Description text.</summary>
+        public static string VoiceChatConfiguration_MaximumMessageSize_Description => ResourceManager.GetString("VoiceChatConfiguration_MaximumMessageSize_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized VoiceChatConfiguration_MaximumBytesPerSecond_Name text.</summary>
+        public static string VoiceChatConfiguration_MaximumBytesPerSecond_Name => ResourceManager.GetString("VoiceChatConfiguration_MaximumBytesPerSecond_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized VoiceChatConfiguration_MaximumBytesPerSecond_Description text.</summary>
+        public static string VoiceChatConfiguration_MaximumBytesPerSecond_Description => ResourceManager.GetString("VoiceChatConfiguration_MaximumBytesPerSecond_Description", resourceCulture)!;
     }
 }
