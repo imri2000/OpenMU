@@ -2836,4 +2836,52 @@
   <data name="Configure" xml:space="preserve">
     <value>Configure</value>
   </data>
+  <data name="Voice" xml:space="preserve">
+    <value>Voice</value>
+  </data>
+  <data name="VoiceChannels" xml:space="preserve">
+    <value>Voice channels</value>
+  </data>
+  <data name="VoiceChannelsHint" xml:space="preserve">
+    <value>The voice channels of the game servers which run in this process. A channel exists only in memory, while it has members: it disappears as soon as its last member leaves it, leaves the game or disconnects. The list refreshes every 5 seconds.</value>
+  </data>
+  <data name="VoiceChatInactive" xml:space="preserve">
+    <value>The voice chat is not active on any game server of this process.</value>
+  </data>
+  <data name="VoiceNoChannels" xml:space="preserve">
+    <value>There are no voice channels at the moment.</value>
+  </data>
+  <data name="VoiceCloseChannel" xml:space="preserve">
+    <value>Close channel</value>
+  </data>
+  <data name="VoiceCloseAllChannels" xml:space="preserve">
+    <value>Close all channels</value>
+  </data>
+  <data name="VoiceRemoveFromChannel" xml:space="preserve">
+    <value>Remove from channel</value>
+  </data>
+  <data name="VoiceConfirmCloseChannel" xml:space="preserve">
+    <value>Close the voice channel '{0}'? All its members are removed from it.</value>
+  </data>
+  <data name="VoiceConfirmCloseAllChannels" xml:space="preserve">
+    <value>Close all voice channels? All members are removed from them.</value>
+  </data>
+  <data name="VoiceConfirmRemoveFromChannel" xml:space="preserve">
+    <value>Remove {0} from the voice channel '{1}'?</value>
+  </data>
+  <data name="VoiceChannelClosed" xml:space="preserve">
+    <value>The voice channel '{0}' was closed.</value>
+  </data>
+  <data name="VoiceAllChannelsClosed" xml:space="preserve">
+    <value>All voice channels were closed.</value>
+  </data>
+  <data name="VoiceRemovedFromChannel" xml:space="preserve">
+    <value>{0} was removed from the voice channel '{1}'.</value>
+  </data>
+  <data name="VoiceChannelAlreadyGone" xml:space="preserve">
+    <value>The voice channel or member doesn't exist anymore.</value>
+  </data>
+  <data name="VoiceOperationFailed" xml:space="preserve">
+    <value>The voice chat operation failed. See the log for details.</value>
+  </data>
 </root>

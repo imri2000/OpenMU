@@ -14,9 +14,11 @@ using MUnique.OpenMU.Network.Analyzer;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.AdminAuth;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
+using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.PlugIns;
 using MUnique.OpenMU.Web.AdminPanel.Auth;
 using MUnique.OpenMU.Web.AdminPanel.Components.Layout;
+using MUnique.OpenMU.Web.AdminPanel.Services;
 using MUnique.OpenMU.Web.Shared.Services;
 using MUnique.OpenMU.Web.Tests.NetworkAnalyzer;
 
@@ -73,6 +75,19 @@ public class NavMenuTests
         Assert.That(menu.FindAll("li.dropdown > div.show"), Has.Count.EqualTo(2));
     }
 
+    /// <summary>
+    /// Tests that the voice tab is hidden while the voice chat isn't active on any game server.
+    /// </summary>
+    [Test]
+    public void VoiceTabIsHiddenWithoutActiveVoiceChat()
+    {
+        using var context = CreateContext(AdminPolicies.Administrator);
+        var menu = context.Render<NavMenu>();
+        menu.WaitForState(() => menu.FindAll("a.nav-link[href='setup']").Count == 1);
+
+        Assert.That(menu.FindAll("a[href='voice']"), Is.Empty);
+    }
+
     private static BunitContext CreateContext(params string[] policies)
     {
         var context = new BunitContext();
@@ -91,6 +106,9 @@ public class NavMenuTests
         context.Services.AddSingleton(new DataUpdateService(contextProvider.Object, plugInManager));
         context.Services.AddSingleton<NavigationHistory>();
         context.Services.AddSingleton<IPacketCaptureService>(new TestCaptureService());
+        var serverProvider = new Mock<IServerProvider>();
+        serverProvider.Setup(p => p.Servers).Returns(new List<IManageableServer>());
+        context.Services.AddSingleton(new VoiceChatManagementService(serverProvider.Object));
         return context;
     }
 }

@@ -8485,6 +8485,150 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Voice.
+        /// </summary>
+        public static string Voice {
+            get {
+                return ResourceManager.GetString("Voice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All voice channels were closed..
+        /// </summary>
+        public static string VoiceAllChannelsClosed {
+            get {
+                return ResourceManager.GetString("VoiceAllChannelsClosed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The voice channel or member doesn't exist anymore..
+        /// </summary>
+        public static string VoiceChannelAlreadyGone {
+            get {
+                return ResourceManager.GetString("VoiceChannelAlreadyGone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The voice channel '{0}' was closed..
+        /// </summary>
+        public static string VoiceChannelClosed {
+            get {
+                return ResourceManager.GetString("VoiceChannelClosed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Voice channels.
+        /// </summary>
+        public static string VoiceChannels {
+            get {
+                return ResourceManager.GetString("VoiceChannels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The voice channels of the game servers which run in this process. A channel exists only in memory, while it has members: it disappears as soon as its last member leaves it, leaves the game or disconnects. The list refreshes every 5 seconds..
+        /// </summary>
+        public static string VoiceChannelsHint {
+            get {
+                return ResourceManager.GetString("VoiceChannelsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The voice chat is not active on any game server of this process..
+        /// </summary>
+        public static string VoiceChatInactive {
+            get {
+                return ResourceManager.GetString("VoiceChatInactive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close all channels.
+        /// </summary>
+        public static string VoiceCloseAllChannels {
+            get {
+                return ResourceManager.GetString("VoiceCloseAllChannels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close channel.
+        /// </summary>
+        public static string VoiceCloseChannel {
+            get {
+                return ResourceManager.GetString("VoiceCloseChannel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close all voice channels? All members are removed from them..
+        /// </summary>
+        public static string VoiceConfirmCloseAllChannels {
+            get {
+                return ResourceManager.GetString("VoiceConfirmCloseAllChannels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close the voice channel '{0}'? All its members are removed from it..
+        /// </summary>
+        public static string VoiceConfirmCloseChannel {
+            get {
+                return ResourceManager.GetString("VoiceConfirmCloseChannel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove {0} from the voice channel '{1}'?.
+        /// </summary>
+        public static string VoiceConfirmRemoveFromChannel {
+            get {
+                return ResourceManager.GetString("VoiceConfirmRemoveFromChannel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are no voice channels at the moment..
+        /// </summary>
+        public static string VoiceNoChannels {
+            get {
+                return ResourceManager.GetString("VoiceNoChannels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The voice chat operation failed. See the log for details..
+        /// </summary>
+        public static string VoiceOperationFailed {
+            get {
+                return ResourceManager.GetString("VoiceOperationFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} was removed from the voice channel '{1}'..
+        /// </summary>
+        public static string VoiceRemovedFromChannel {
+            get {
+                return ResourceManager.GetString("VoiceRemovedFromChannel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove from channel.
+        /// </summary>
+        public static string VoiceRemoveFromChannel {
+            get {
+                return ResourceManager.GetString("VoiceRemoveFromChannel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Warp list.
         /// </summary>
         public static string WarpList {

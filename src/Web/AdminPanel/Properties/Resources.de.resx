@@ -2716,4 +2716,52 @@
   <data name="Configure" xml:space="preserve">
     <value>Konfigurieren</value>
   </data>
+  <data name="Voice" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="VoiceChannels" xml:space="preserve">
+    <value>Sprachkanäle</value>
+  </data>
+  <data name="VoiceChannelsHint" xml:space="preserve">
+    <value>Die Sprachkanäle der Gameserver, die in diesem Prozess laufen. Ein Kanal existiert nur im Speicher, solange er Mitglieder hat: Er verschwindet, sobald sein letztes Mitglied ihn verlässt, das Spiel verlässt oder die Verbindung trennt. Die Liste wird alle 5 Sekunden aktualisiert.</value>
+  </data>
+  <data name="VoiceChatInactive" xml:space="preserve">
+    <value>Der Sprachchat ist auf keinem Gameserver dieses Prozesses aktiv.</value>
+  </data>
+  <data name="VoiceNoChannels" xml:space="preserve">
+    <value>Zurzeit gibt es keine Sprachkanäle.</value>
+  </data>
+  <data name="VoiceCloseChannel" xml:space="preserve">
+    <value>Kanal schließen</value>
+  </data>
+  <data name="VoiceCloseAllChannels" xml:space="preserve">
+    <value>Alle Kanäle schließen</value>
+  </data>
+  <data name="VoiceRemoveFromChannel" xml:space="preserve">
+    <value>Aus dem Kanal entfernen</value>
+  </data>
+  <data name="VoiceConfirmCloseChannel" xml:space="preserve">
+    <value>Den Sprachkanal '{0}' schließen? Alle seine Mitglieder werden daraus entfernt.</value>
+  </data>
+  <data name="VoiceConfirmCloseAllChannels" xml:space="preserve">
+    <value>Alle Sprachkanäle schließen? Alle Mitglieder werden daraus entfernt.</value>
+  </data>
+  <data name="VoiceConfirmRemoveFromChannel" xml:space="preserve">
+    <value>{0} aus dem Sprachkanal '{1}' entfernen?</value>
+  </data>
+  <data name="VoiceChannelClosed" xml:space="preserve">
+    <value>Der Sprachkanal '{0}' wurde geschlossen.</value>
+  </data>
+  <data name="VoiceAllChannelsClosed" xml:space="preserve">
+    <value>Alle Sprachkanäle wurden geschlossen.</value>
+  </data>
+  <data name="VoiceRemovedFromChannel" xml:space="preserve">
+    <value>{0} wurde aus dem Sprachkanal '{1}' entfernt.</value>
+  </data>
+  <data name="VoiceChannelAlreadyGone" xml:space="preserve">
+    <value>Der Sprachkanal oder das Mitglied existiert nicht mehr.</value>
+  </data>
+  <data name="VoiceOperationFailed" xml:space="preserve">
+    <value>Die Sprachchat-Aktion ist fehlgeschlagen. Details stehen im Log.</value>
+  </data>
 </root>

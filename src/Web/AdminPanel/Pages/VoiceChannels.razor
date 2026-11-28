@@ -1,0 +1,64 @@
+@page "/voice"
+
+@using MUnique.OpenMU.Web.AdminPanel.Operations
+@using MUnique.OpenMU.Web.AdminPanel.Properties
+
+<PageTitle>OpenMU: @Resources.Voice</PageTitle>
+<Breadcrumb IsFirstFromRoot="true" Caption="@Resources.Voice" />
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">@Resources.VoiceChannels</h1>
+    <div>
+        <button type="button" class="btn btn-secondary" @onclick="this.RefreshAsync" disabled="@this._isWorking">
+            <span class="oi oi-reload" aria-hidden="true"></span> @Resources.Refresh
+        </button>
+        <AuthorizeView Policy="@AdminPolicies.Operator">
+            <button type="button" class="btn btn-danger ms-2" @onclick="this.CloseAllChannelsAsync" disabled="@(this._isWorking || this._channels.Count == 0)">
+                <span class="oi oi-x" aria-hidden="true"></span> @Resources.VoiceCloseAllChannels
+            </button>
+        </AuthorizeView>
+    </div>
+</div>
+<p class="text-muted">@Resources.VoiceChannelsHint</p>
+
+@if (!this.VoiceChat.IsActive)
+{
+    <div class="alert alert-info" role="alert">@Resources.VoiceChatInactive</div>
+}
+else if (this._channels.Count == 0)
+{
+    <div class="alert alert-secondary" role="alert">@Resources.VoiceNoChannels</div>
+}
+else
+{
+    @foreach (var channel in this._channels)
+    {
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>
+                    <span class="oi oi-microphone" aria-hidden="true"></span>
+                    <strong>@channel.Name</strong>
+                    <span class="badge text-bg-secondary ms-2">@channel.Members.Count</span>
+                    <span class="text-muted ms-2">@channel.GameServerDescription (@channel.GameServerId)</span>
+                </span>
+                <AuthorizeView Policy="@AdminPolicies.Operator">
+                    <button type="button" class="btn btn-danger btn-sm" @onclick="() => this.CloseChannelAsync(channel)" disabled="@this._isWorking">
+                        <span class="oi oi-x" aria-hidden="true"></span> @Resources.VoiceCloseChannel
+                    </button>
+                </AuthorizeView>
+            </div>
+            <ul class="list-group list-group-flush">
+                @foreach (var member in channel.Members)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>@member</span>
+                        <AuthorizeView Policy="@AdminPolicies.Operator">
+                            <button type="button" class="btn btn-warning btn-sm" @onclick="() => this.RemoveMemberAsync(channel, member)" disabled="@this._isWorking">
+                                <span class="oi oi-account-logout" aria-hidden="true"></span> @Resources.VoiceRemoveFromChannel
+                            </button>
+                        </AuthorizeView>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+}

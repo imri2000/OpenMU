@@ -57,6 +57,7 @@ public static class AdminOperationsExtensions
         services.AddScoped<AuditReadOperations>();
         services.AddScoped<CashShopCoinService>();
         services.AddScoped<CastleSiegeManagementService>();
+        services.AddScoped<VoiceChatManagementService>();
         return services;
     }
 }

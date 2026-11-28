@@ -110,6 +110,7 @@ public static class WebApplicationExtensions
         services.AddScoped<IDataService<ChatCommandViewItem>>(serviceProvider => serviceProvider.GetService<ChatCommandController>()!);
         services.AddScoped<AdminUserManagementService>();
         services.AddScoped<CastleSiegeManagementService>();
+        services.AddScoped<VoiceChatManagementService>();
         services.AddSingleton<OnlinePlayerHistory>();
         services.AddHostedService(serviceProvider => serviceProvider.GetRequiredService<OnlinePlayerHistory>());
         services.AddScoped<IChangeNotificationService, ChangeNotificationService>();

@@ -29,6 +29,31 @@ is told that the voice chat isn't available.
 A channel belongs to one game server: players on different game servers can't
 hear each other, even in channels with the same name.
 
+Channels are never stored in the database; they only exist in the memory of
+the game server. When the last member leaves a channel, goes back to the
+character selection, closes the game or loses the connection, the channel is
+removed. After a restart of the server, there are no channels.
+
+## Administration
+
+While the plugin is active, the admin panel shows the menu entry **Voice**. The
+page lists the voice channels of all game servers with their members, and
+refreshes itself every few seconds. An operator can:
+
+* **Close channel**: removes all members of the channel, and with them the
+  channel.
+* **Close all channels**: does that for every channel of every game server.
+* **Remove from channel**: removes one player from a channel. When it was the
+  last member, the channel is gone.
+
+A removed player's client is told that it left the channel, like when the
+player leaves it himself, and the player may join again. Every action is
+recorded in the audit history.
+
+The page needs the game servers in the same process as the admin panel, as in
+the all-in-one deployment; in a distributed deployment the menu entry isn't
+shown.
+
 ## Clients
 
 Only the open source client ([MuMain](https://github.com/sven-n/MuMain)) supports

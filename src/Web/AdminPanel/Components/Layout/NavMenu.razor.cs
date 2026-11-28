@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Components;
 using MUnique.OpenMU.Network.Analyzer;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
+using MUnique.OpenMU.Web.AdminPanel.Services;
 using MUnique.OpenMU.Web.Shared.Services;
 
 /// <summary>
@@ -45,6 +46,12 @@ public partial class NavMenu : IDisposable
     private IServiceProvider ServiceProvider { get; set; } = null!;
 
     /// <summary>
+    /// Gets or sets the voice chat service. The voice tab is only shown while the voice chat is active.
+    /// </summary>
+    [Inject]
+    private VoiceChatManagementService VoiceChat { get; set; } = null!;
+
+    /// <summary>
     /// Gets or sets a value indicating whether the network analyzer is available. It needs the
     /// servers in the same process, so it's only registered in the all-in-one deployment.
     /// </summary>
@@ -68,6 +75,7 @@ public partial class NavMenu : IDisposable
     {
         this.SetupService.DatabaseInitialized -= this.OnDatabaseInitializedAsync;
         this.UpdateService.UpdatesInstalled -= this.OnUpdatesInstalledAsync;
+        this.VoiceChat.AvailabilityChanged -= this.OnVoiceChatAvailabilityChanged;
     }
 
     /// <inheritdoc />
@@ -77,11 +85,18 @@ public partial class NavMenu : IDisposable
         await base.OnInitializedAsync().ConfigureAwait(false);
         this.SetupService.DatabaseInitialized += this.OnDatabaseInitializedAsync;
         this.UpdateService.UpdatesInstalled += this.OnUpdatesInstalledAsync;
+        this.VoiceChat.AvailabilityChanged += this.OnVoiceChatAvailabilityChanged;
         _ = Task.Run(async () =>
         {
             await this.LoadGameConfigurationAsync().ConfigureAwait(false);
             await this.CheckForUpdatesAsync().ConfigureAwait(false);
         });
+    }
+
+    private void OnVoiceChatAvailabilityChanged(object? sender, EventArgs e)
+    {
+        // Raised by the plugin manager of a game server, not on the thread of this circuit.
+        _ = this.InvokeAsync(this.StateHasChanged);
     }
 
     private async ValueTask OnUpdatesInstalledAsync()

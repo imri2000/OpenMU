@@ -85,6 +85,7 @@ public class Startup
         services.AddScoped<IChangeNotificationService, ChangeNotificationService>();
         services.AddScoped<AdminUserManagementService>();
         services.AddScoped<CastleSiegeManagementService>();
+        services.AddScoped<VoiceChatManagementService>();
         services.AddAdminPanelAuth(this.Configuration);
     }
 
