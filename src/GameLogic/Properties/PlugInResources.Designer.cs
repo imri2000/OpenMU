@@ -7811,6 +7811,60 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Lets a game master create Ice Angels around himself with /iceangel [count]. They walk and attack, but don't respawn after they died..
+        /// </summary>
+        public static string SpawnIceAngelChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("SpawnIceAngelChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ice Angel chat command.
+        /// </summary>
+        public static string SpawnIceAngelChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("SpawnIceAngelChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The maximum number of monsters which one command creates..
+        /// </summary>
+        public static string SpawnIceAngelConfiguration_MaximumCount_Description {
+            get {
+                return ResourceManager.GetString("SpawnIceAngelConfiguration_MaximumCount_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum Count.
+        /// </summary>
+        public static string SpawnIceAngelConfiguration_MaximumCount_Name {
+            get {
+                return ResourceManager.GetString("SpawnIceAngelConfiguration_MaximumCount_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The number of the monster which the command creates; 700 is the Ice Angel..
+        /// </summary>
+        public static string SpawnIceAngelConfiguration_MonsterNumber_Description {
+            get {
+                return ResourceManager.GetString("SpawnIceAngelConfiguration_MonsterNumber_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Monster Number.
+        /// </summary>
+        public static string SpawnIceAngelConfiguration_MonsterNumber_Name {
+            get {
+                return ResourceManager.GetString("SpawnIceAngelConfiguration_MonsterNumber_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Alert Debounce Seconds.
         /// </summary>
         public static string SpeedHackDetectConfiguration_AlertDebounceSeconds_Caption {

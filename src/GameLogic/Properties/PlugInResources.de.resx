@@ -2163,4 +2163,22 @@
   <data name="VoiceChatConfiguration_MaximumBytesPerSecond_Description" xml:space="preserve">
     <value>Die maximale Anzahl Bytes kodierter Sprache pro Sekunde, die ein Sprecher senden darf. Was darüber liegt, wird verworfen. 8000 Bytes sind 64 kbit/s, deutlich mehr als eine Stimme braucht.</value>
   </data>
+  <data name="SpawnIceAngelChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chatbefehl Ice Angel</value>
+  </data>
+  <data name="SpawnIceAngelChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Lässt einen Gamemaster mit /iceangel [Anzahl] Ice Angels um sich herum erstellen. Sie laufen und greifen an, erscheinen nach ihrem Tod aber nicht wieder.</value>
+  </data>
+  <data name="SpawnIceAngelConfiguration_MonsterNumber_Name" xml:space="preserve">
+    <value>Monsternummer</value>
+  </data>
+  <data name="SpawnIceAngelConfiguration_MonsterNumber_Description" xml:space="preserve">
+    <value>Die Nummer des Monsters, das der Befehl erstellt; 700 ist der Ice Angel.</value>
+  </data>
+  <data name="SpawnIceAngelConfiguration_MaximumCount_Name" xml:space="preserve">
+    <value>Höchstanzahl</value>
+  </data>
+  <data name="SpawnIceAngelConfiguration_MaximumCount_Description" xml:space="preserve">
+    <value>Die höchste Anzahl an Monstern, die ein Befehl erstellt.</value>
+  </data>
 </root>

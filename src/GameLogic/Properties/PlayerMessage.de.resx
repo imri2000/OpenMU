@@ -1087,4 +1087,7 @@ Inventarerweiterungen: {18}</value>
   <data name="LordsMixLimitReached" xml:space="preserve">
     <value>Das Limit des Lord's Mix ist erreicht; er kann im nächsten Zeitraum wieder verwendet werden.</value>
   </data>
+  <data name="MonstersCreatedAroundYou" xml:space="preserve">
+    <value>{0} {1} um dich herum erstellt.</value>
+  </data>
 </root>

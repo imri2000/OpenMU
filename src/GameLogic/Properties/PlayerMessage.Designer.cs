@@ -1967,6 +1967,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} {1} created around you..
+        /// </summary>
+        public static string MonstersCreatedAroundYou {
+            get {
+                return ResourceManager.GetString("MonstersCreatedAroundYou", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to ... and {0} more. /waiting lists more of them..
         /// </summary>
         public static string MoreWaitingItems {

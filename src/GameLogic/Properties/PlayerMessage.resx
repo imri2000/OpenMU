@@ -1249,4 +1249,7 @@ Inventory Extensions: {18}</value>
   <data name="TradeZenLimitReachedByPartner" xml:space="preserve">
     <value>Trade cancelled: {0} can't receive that much Zen, it would exceed the Zen limit.</value>
   </data>
+  <data name="MonstersCreatedAroundYou" xml:space="preserve">
+    <value>{0} {1} created around you.</value>
+  </data>
 </root>

@@ -1921,4 +1921,22 @@
   <data name="InventoryUsedItemIdentifier_ExclusiveGroup_Description" xml:space="preserve">
     <value>同一互斥组中同时只能使用一个物品，例如鹰雕像或山羊雕像。为 0 时，只排除同一定义的其他物品。</value>
   </data>
+  <data name="SpawnIceAngelChatCommandPlugIn_Name" xml:space="preserve">
+    <value>冰天使聊天命令</value>
+  </data>
+  <data name="SpawnIceAngelChatCommandPlugIn_Description" xml:space="preserve">
+    <value>让游戏管理员用 /iceangel [数量] 在自己周围创建冰天使。它们会走动和攻击，但死后不会重生。</value>
+  </data>
+  <data name="SpawnIceAngelConfiguration_MonsterNumber_Name" xml:space="preserve">
+    <value>怪物编号</value>
+  </data>
+  <data name="SpawnIceAngelConfiguration_MonsterNumber_Description" xml:space="preserve">
+    <value>命令创建的怪物编号；700 是冰天使。</value>
+  </data>
+  <data name="SpawnIceAngelConfiguration_MaximumCount_Name" xml:space="preserve">
+    <value>最大数量</value>
+  </data>
+  <data name="SpawnIceAngelConfiguration_MaximumCount_Description" xml:space="preserve">
+    <value>一次命令最多创建的怪物数量。</value>
+  </data>
 </root>

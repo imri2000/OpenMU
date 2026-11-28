@@ -1249,4 +1249,7 @@ Extensiones de inventario: {18}</value>
   <data name="TradeZenLimitReachedByPartner" xml:space="preserve">
     <value>Intercambio cancelado: {0} no puede recibir tanto zen, superaría el límite de zen.</value>
   </data>
+  <data name="MonstersCreatedAroundYou" xml:space="preserve">
+    <value>{0} {1} creados a tu alrededor.</value>
+  </data>
 </root>
