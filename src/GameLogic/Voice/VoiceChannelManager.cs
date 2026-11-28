@@ -12,6 +12,10 @@ using Nito.AsyncEx;
 /// The voice channels of a game server. A player is in at most one channel; a channel exists while it has
 /// members. The members of a channel are told whenever its member list changes.
 /// </summary>
+/// <remarks>
+/// The channels live in memory only, they are never stored in the database. A channel is removed as soon as
+/// its last member leaves it, leaves the world or disconnects, or when it's closed by an administrator.
+/// </remarks>
 public sealed class VoiceChannelManager
 {
     private readonly ConcurrentDictionary<string, VoiceChannel> _channels = new(StringComparer.OrdinalIgnoreCase);
@@ -24,6 +28,11 @@ public sealed class VoiceChannelManager
     /// It's never held while the views are invoked.
     /// </summary>
     private readonly AsyncLock _lock = new();
+
+    /// <summary>
+    /// Gets the channels which have members, ordered by their name.
+    /// </summary>
+    public IReadOnlyList<VoiceChannel> Channels => this._channels.Values.OrderBy(channel => channel.Name, StringComparer.OrdinalIgnoreCase).ToArray();
 
     /// <summary>
     /// Gets the channel the player is in.
@@ -61,17 +70,27 @@ public sealed class VoiceChannelManager
         using (await this._lock.LockAsync().ConfigureAwait(false))
         {
             this._channelOfPlayer.TryGetValue(player, out previousChannel);
-            channel = this._channels.GetOrAdd(channelName, static name => new VoiceChannel(name));
-            if (channel != previousChannel)
+            if (this._channels.TryGetValue(channelName, out var existingChannel))
             {
-                if (channel.Members.Count >= maximumMembers)
+                channel = existingChannel;
+                if (channel != previousChannel && channel.Members.Count >= maximumMembers)
                 {
                     return VoiceChannelJoinResult.ChannelFull;
                 }
+            }
+            else
+            {
+                // Only added here, under the lock and with its first member, so that no empty channel stays behind.
+                channel = new VoiceChannel(channelName);
+                this._channels[channelName] = channel;
+            }
 
+            if (channel != previousChannel)
+            {
                 if (previousChannel is null)
                 {
-                    player.PlayerLeftWorld += this.OnPlayerLeftWorldAsync;
+                    player.PlayerLeftWorld += this.OnPlayerGoneAsync;
+                    player.PlayerDisconnected += this.OnPlayerGoneAsync;
                 }
                 else
                 {
@@ -103,17 +122,97 @@ public sealed class VoiceChannelManager
         VoiceChannel? channel;
         using (await this._lock.LockAsync().ConfigureAwait(false))
         {
-            if (!this._channelOfPlayer.TryRemove(player, out channel))
-            {
-                return null;
-            }
-
-            player.PlayerLeftWorld -= this.OnPlayerLeftWorldAsync;
-            this.RemoveMember(channel, player);
+            channel = this.RemovePlayer(player);
         }
 
-        await ShowMembersAsync(channel).ConfigureAwait(false);
+        if (channel is not null)
+        {
+            await ShowMembersAsync(channel).ConfigureAwait(false);
+        }
+
         return channel;
+    }
+
+    /// <summary>
+    /// Removes a member from a channel on behalf of an administrator. He's told that he left the channel,
+    /// and the remaining members get their new member list.
+    /// </summary>
+    /// <param name="channelName">The name of the channel; the case doesn't matter.</param>
+    /// <param name="characterName">The name of the member's character.</param>
+    /// <returns><c>true</c>, if the character was a member of the channel.</returns>
+    public async ValueTask<bool> RemoveMemberAsync(string channelName, string characterName)
+    {
+        Player? player;
+        VoiceChannel? channel;
+        using (await this._lock.LockAsync().ConfigureAwait(false))
+        {
+            player = this.GetChannel(channelName)?.Members
+                .FirstOrDefault(member => string.Equals(member.SelectedCharacter?.Name, characterName, StringComparison.Ordinal));
+            channel = player is null ? null : this.RemovePlayer(player);
+        }
+
+        if (player is null || channel is null)
+        {
+            return false;
+        }
+
+        await ShowLeftAsync(player, channel).ConfigureAwait(false);
+        await ShowMembersAsync(channel).ConfigureAwait(false);
+        return true;
+    }
+
+    /// <summary>
+    /// Closes a channel on behalf of an administrator: all its members are removed and told that they left it.
+    /// </summary>
+    /// <param name="channelName">The name of the channel; the case doesn't matter.</param>
+    /// <returns><c>true</c>, if the channel existed.</returns>
+    public async ValueTask<bool> CloseAsync(string channelName)
+    {
+        IReadOnlyList<Player> members;
+        VoiceChannel? channel;
+        using (await this._lock.LockAsync().ConfigureAwait(false))
+        {
+            channel = this.GetChannel(channelName);
+            members = channel is null ? [] : this.RemoveAllMembers(channel);
+        }
+
+        if (channel is null)
+        {
+            return false;
+        }
+
+        foreach (var member in members)
+        {
+            await ShowLeftAsync(member, channel).ConfigureAwait(false);
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Closes all channels on behalf of an administrator.
+    /// </summary>
+    /// <returns>The number of closed channels.</returns>
+    public async ValueTask<int> CloseAllAsync()
+    {
+        var closed = new List<(VoiceChannel Channel, IReadOnlyList<Player> Members)>();
+        using (await this._lock.LockAsync().ConfigureAwait(false))
+        {
+            foreach (var channel in this._channels.Values.ToArray())
+            {
+                closed.Add((channel, this.RemoveAllMembers(channel)));
+            }
+        }
+
+        foreach (var (channel, members) in closed)
+        {
+            foreach (var member in members)
+            {
+                await ShowLeftAsync(member, channel).ConfigureAwait(false);
+            }
+        }
+
+        return closed.Count;
     }
 
     private static async ValueTask ShowMembersAsync(VoiceChannel channel)
@@ -123,6 +222,43 @@ public sealed class VoiceChannelManager
         {
             await member.InvokeViewPlugInAsync<IVoiceChatViewPlugIn>(p => p.ShowVoiceChannelMembersAsync(members)).ConfigureAwait(false);
         }
+    }
+
+    private static async ValueTask ShowLeftAsync(Player player, VoiceChannel channel)
+    {
+        await player.InvokeViewPlugInAsync<IVoiceChatViewPlugIn>(p => p.ShowVoiceChannelResultAsync(VoiceChannelJoinResult.Left, channel.Name)).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Removes the player from his channel. Must be called under the lock.
+    /// </summary>
+    private VoiceChannel? RemovePlayer(Player player)
+    {
+        if (!this._channelOfPlayer.TryRemove(player, out var channel))
+        {
+            return null;
+        }
+
+        player.PlayerLeftWorld -= this.OnPlayerGoneAsync;
+        player.PlayerDisconnected -= this.OnPlayerGoneAsync;
+        this.RemoveMember(channel, player);
+        return channel;
+    }
+
+    /// <summary>
+    /// Removes all members of the channel, and with that the channel. Must be called under the lock.
+    /// </summary>
+    private IReadOnlyList<Player> RemoveAllMembers(VoiceChannel channel)
+    {
+        var members = channel.Members;
+        foreach (var member in members)
+        {
+            this.RemovePlayer(member);
+        }
+
+        // Also when it had no members anymore, so that it's gone in any case.
+        this._channels.TryRemove(new KeyValuePair<string, VoiceChannel>(channel.Name, channel));
+        return members;
     }
 
     private void RemoveMember(VoiceChannel channel, Player player)
@@ -135,7 +271,12 @@ public sealed class VoiceChannelManager
         }
     }
 
-    private async ValueTask OnPlayerLeftWorldAsync(Player player)
+    /// <summary>
+    /// Removes the player from his channel when he leaves the world or disconnects. Disconnecting without
+    /// leaving the world first can happen when the teardown of the player fails half way, or when his character
+    /// is handed over to offline leveling; the channel would keep him as a member otherwise.
+    /// </summary>
+    private async ValueTask OnPlayerGoneAsync(Player player)
     {
         await this.LeaveAsync(player).ConfigureAwait(false);
     }

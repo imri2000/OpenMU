@@ -141,6 +141,149 @@ public class VoiceChatActionTest
     }
 
     /// <summary>
+    /// Tests that the channel is removed when its last member disconnects.
+    /// </summary>
+    [Test]
+    public async Task DisconnectingTheLastMemberRemovesTheChannelAsync()
+    {
+        var (first, second, _) = await CreatePlayersAsync().ConfigureAwait(false);
+        var action = new VoiceChatAction();
+        await action.JoinAsync(first, "Lobby").ConfigureAwait(false);
+        await action.JoinAsync(second, "Lobby").ConfigureAwait(false);
+
+        await first.DisconnectAsync().ConfigureAwait(false);
+        await second.DisconnectAsync().ConfigureAwait(false);
+
+        Assert.That(GetChannels(first).GetChannel("Lobby"), Is.Null);
+        Assert.That(GetChannels(first).Channels, Is.Empty);
+        Assert.That(GetChannels(first).GetChannelOf(first), Is.Null);
+        Assert.That(GetChannels(first).GetChannelOf(second), Is.Null);
+    }
+
+    /// <summary>
+    /// Tests that the channels are listed by name, and only while they have members.
+    /// </summary>
+    [Test]
+    public async Task ChannelsAreListedWhileTheyHaveMembersAsync()
+    {
+        var (first, second, _) = await CreatePlayersAsync().ConfigureAwait(false);
+        var action = new VoiceChatAction();
+        await action.JoinAsync(first, "Lobby").ConfigureAwait(false);
+        await action.JoinAsync(second, "Hunting").ConfigureAwait(false);
+
+        Assert.That(GetChannels(first).Channels.Select(c => c.Name), Is.EqualTo(new[] { "Hunting", "Lobby" }));
+
+        await action.JoinAsync(second, "Lobby").ConfigureAwait(false);
+
+        Assert.That(GetChannels(first).Channels.Select(c => c.Name), Is.EqualTo(new[] { "Lobby" }));
+    }
+
+    /// <summary>
+    /// Tests that closing a channel removes it with all its members, who are told that they left it.
+    /// </summary>
+    [Test]
+    public async Task ClosingAChannelRemovesAllMembersAsync()
+    {
+        var (first, second, third) = await CreatePlayersAsync().ConfigureAwait(false);
+        var action = new VoiceChatAction();
+        await action.JoinAsync(first, "Lobby").ConfigureAwait(false);
+        await action.JoinAsync(second, "Lobby").ConfigureAwait(false);
+        await action.JoinAsync(third, "Hunting").ConfigureAwait(false);
+
+        var closed = await GetChannels(first).CloseAsync("lobby").ConfigureAwait(false);
+
+        Assert.That(closed, Is.True);
+        Assert.That(GetChannels(first).GetChannel("Lobby"), Is.Null);
+        Assert.That(GetChannels(first).GetChannelOf(first), Is.Null);
+        Assert.That(GetChannels(first).GetChannelOf(second), Is.Null);
+        Assert.That(GetChannels(first).GetChannel("Hunting")!.Members, Is.EqualTo(new[] { third }));
+        GetView(first).Verify(v => v.ShowVoiceChannelResultAsync(VoiceChannelJoinResult.Left, "Lobby"), Times.Once);
+        GetView(second).Verify(v => v.ShowVoiceChannelResultAsync(VoiceChannelJoinResult.Left, "Lobby"), Times.Once);
+        Assert.That(await GetChannels(first).CloseAsync("Lobby").ConfigureAwait(false), Is.False);
+    }
+
+    /// <summary>
+    /// Tests that a player who was in a closed channel can join again, and that a closed channel doesn't
+    /// remove him from his next one when he leaves the world.
+    /// </summary>
+    [Test]
+    public async Task MembersOfAClosedChannelCanJoinAgainAsync()
+    {
+        var (first, second, _) = await CreatePlayersAsync().ConfigureAwait(false);
+        var action = new VoiceChatAction();
+        await action.JoinAsync(first, "Lobby").ConfigureAwait(false);
+        await GetChannels(first).CloseAsync("Lobby").ConfigureAwait(false);
+
+        var result = await action.JoinAsync(first, "Lobby").ConfigureAwait(false);
+        await action.JoinAsync(second, "Lobby").ConfigureAwait(false);
+        await first.SetSelectedCharacterAsync(null).ConfigureAwait(false);
+
+        Assert.That(result, Is.EqualTo(VoiceChannelJoinResult.Joined));
+        Assert.That(GetChannels(second).GetChannel("Lobby")!.Members, Is.EqualTo(new[] { second }));
+    }
+
+    /// <summary>
+    /// Tests that closing all channels removes every channel and member.
+    /// </summary>
+    [Test]
+    public async Task ClosingAllChannelsRemovesEverythingAsync()
+    {
+        var (first, second, third) = await CreatePlayersAsync().ConfigureAwait(false);
+        var action = new VoiceChatAction();
+        await action.JoinAsync(first, "Lobby").ConfigureAwait(false);
+        await action.JoinAsync(second, "Lobby").ConfigureAwait(false);
+        await action.JoinAsync(third, "Hunting").ConfigureAwait(false);
+
+        var closed = await GetChannels(first).CloseAllAsync().ConfigureAwait(false);
+
+        Assert.That(closed, Is.EqualTo(2));
+        Assert.That(GetChannels(first).Channels, Is.Empty);
+        foreach (var player in new[] { first, second, third })
+        {
+            Assert.That(GetChannels(first).GetChannelOf(player), Is.Null);
+        }
+
+        GetView(third).Verify(v => v.ShowVoiceChannelResultAsync(VoiceChannelJoinResult.Left, "Hunting"), Times.Once);
+    }
+
+    /// <summary>
+    /// Tests that removing a member takes only him out of the channel, tells him so, and gives the others
+    /// their new member list.
+    /// </summary>
+    [Test]
+    public async Task RemovingAMemberTakesOnlyHimOutAsync()
+    {
+        var (first, second, _) = await CreatePlayersAsync().ConfigureAwait(false);
+        var action = new VoiceChatAction();
+        await action.JoinAsync(first, "Lobby").ConfigureAwait(false);
+        await action.JoinAsync(second, "Lobby").ConfigureAwait(false);
+
+        var removed = await GetChannels(first).RemoveMemberAsync("Lobby", first.SelectedCharacter!.Name).ConfigureAwait(false);
+
+        Assert.That(removed, Is.True);
+        Assert.That(GetChannels(first).GetChannel("Lobby")!.Members, Is.EqualTo(new[] { second }));
+        Assert.That(GetChannels(first).GetChannelOf(first), Is.Null);
+        GetView(first).Verify(v => v.ShowVoiceChannelResultAsync(VoiceChannelJoinResult.Left, "Lobby"), Times.Once);
+        GetView(second).Verify(v => v.ShowVoiceChannelMembersAsync(It.Is<IReadOnlyList<Player>>(m => m.Count == 1 && m[0] == second)), Times.Once);
+        Assert.That(await GetChannels(first).RemoveMemberAsync("Lobby", first.SelectedCharacter.Name).ConfigureAwait(false), Is.False);
+        Assert.That(await GetChannels(first).RemoveMemberAsync("Nowhere", second.SelectedCharacter!.Name).ConfigureAwait(false), Is.False);
+    }
+
+    /// <summary>
+    /// Tests that removing the last member removes the channel.
+    /// </summary>
+    [Test]
+    public async Task RemovingTheLastMemberRemovesTheChannelAsync()
+    {
+        var (first, _, _) = await CreatePlayersAsync().ConfigureAwait(false);
+        await new VoiceChatAction().JoinAsync(first, "Lobby").ConfigureAwait(false);
+
+        await GetChannels(first).RemoveMemberAsync("Lobby", first.SelectedCharacter!.Name).ConfigureAwait(false);
+
+        Assert.That(GetChannels(first).Channels, Is.Empty);
+    }
+
+    /// <summary>
     /// Tests that the audio of a speaker reaches the other members, but not the speaker himself.
     /// </summary>
     [Test]
@@ -224,6 +367,9 @@ public class VoiceChatActionTest
         first.Id = 1;
         second.Id = 2;
         third.Id = 3;
+        first.SelectedCharacter!.Name = "First";
+        second.SelectedCharacter!.Name = "Second";
+        third.SelectedCharacter!.Name = "Third";
         return (first, second, third);
     }
 
