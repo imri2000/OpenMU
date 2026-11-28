@@ -851,4 +851,7 @@
   <data name="IllusionSorcererSpirit" xml:space="preserve">
     <value>Illusion Sorc. Spirit</value>
   </data>
+  <data name="IceAngel" xml:space="preserve">
+    <value>iceangel</value>
+  </data>
 </root>

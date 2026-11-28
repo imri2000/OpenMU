@@ -601,6 +601,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Adds the Ice Angel (700), a winged swordswoman which only the open source client shows, and its spawn area in Devias. A customized spawn area of it is set back to the initial values..
+        /// </summary>
+        public static string AddIceAngelUpdatePlugIn_Description {
+            get {
+                return ResourceManager.GetString("AddIceAngelUpdatePlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add the Ice Angel.
+        /// </summary>
+        public static string AddIceAngelUpdatePlugIn_Name {
+            get {
+                return ResourceManager.GetString("AddIceAngelUpdatePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to This update lets the Iron Knight of Raklion attack with its stab, which the client shows with a combo effect..
         /// </summary>
         public static string AddIronKnightStabUpdatePlugIn_Description {

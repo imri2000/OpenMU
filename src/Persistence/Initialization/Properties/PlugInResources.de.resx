@@ -1078,4 +1078,10 @@
   <data name="DevilSquareRewardTiersUpdatePlugIn_Description" xml:space="preserve">
     <value>Konfiguriert die Belohnungen des Devil Square in Stufen, sodass jeder platzierte Spieler eine Belohnung erhält statt nur die Ränge 1 bis 4: bis zu sechs Spieler nach Rang, bei mehr Spielern nach Rang-Prozentsatz. Die Beträge der Ränge 1 bis 4 bleiben als Beträge der Stufen 1 bis 4 erhalten.</value>
   </data>
+  <data name="AddIceAngelUpdatePlugIn_Name" xml:space="preserve">
+    <value>Ice Angel hinzufügen</value>
+  </data>
+  <data name="AddIceAngelUpdatePlugIn_Description" xml:space="preserve">
+    <value>Fügt den Ice Angel (700) hinzu, eine geflügelte Schwertkämpferin, die nur der Open-Source-Client anzeigt, und sein Spawn-Gebiet in Devias. Ein angepasstes Spawn-Gebiet von ihm wird auf die ursprünglichen Werte zurückgesetzt.</value>
+  </data>
 </root>

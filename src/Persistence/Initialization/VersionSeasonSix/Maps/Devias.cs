@@ -44,4 +44,23 @@ internal class Devias : Version095d.Maps.Devias
         yield return this.CreateMonsterSpawn(42, this.NpcDictionary[568], 225, 52, Direction.South, SpawnTrigger.Wandering); // Wandering Merchant Zyro
         yield return this.CreateMonsterSpawn(43, this.NpcDictionary[257], 172, 44, Direction.SouthWest);
     }
+
+    /// <inheritdoc/>
+    protected override IEnumerable<MonsterSpawnArea> CreateMonsterSpawns()
+    {
+        foreach (var spawn in base.CreateMonsterSpawns())
+        {
+            yield return spawn;
+        }
+
+        var iceAngel = IceAngel.Spawn;
+        yield return this.CreateMonsterSpawn(iceAngel.Number, this.NpcDictionary[iceAngel.MonsterNumber], iceAngel.X1, iceAngel.X2, iceAngel.Y1, iceAngel.Y2, iceAngel.Quantity);
+    }
+
+    /// <inheritdoc/>
+    protected override void CreateMonsters()
+    {
+        base.CreateMonsters();
+        IceAngel.CreateMonster(this.Context, this.GameConfiguration);
+    }
 }

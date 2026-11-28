@@ -530,4 +530,10 @@
   <data name="DevilSquareRewardTiersUpdatePlugIn_Description" xml:space="preserve">
     <value>Configures the Devil Square rewards by tiers, so that every ranked player gets a reward instead of only the ranks 1 to 4: up to six players by rank, with more players by rank percentage. The amounts of the ranks 1 to 4 are kept as the amounts of the tiers 1 to 4.</value>
   </data>
+  <data name="AddIceAngelUpdatePlugIn_Name" xml:space="preserve">
+    <value>Add the Ice Angel</value>
+  </data>
+  <data name="AddIceAngelUpdatePlugIn_Description" xml:space="preserve">
+    <value>Adds the Ice Angel (700), a winged swordswoman which only the open source client shows, and its spawn area in Devias. A customized spawn area of it is set back to the initial values.</value>
+  </data>
 </root>

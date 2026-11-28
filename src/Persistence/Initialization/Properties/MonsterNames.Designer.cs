@@ -3317,5 +3317,12 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("IllusionSorcererSpirit", resourceCulture);
             }
         }
+
+        /// <summary>Gets IceAngel from the configuration name resources.</summary>
+        public static string IceAngel {
+            get {
+                return ResourceManager.GetString("IceAngel", resourceCulture);
+            }
+        }
     }
 }
