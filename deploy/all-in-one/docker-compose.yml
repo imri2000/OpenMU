@@ -10,7 +10,7 @@ services:
       - openmu-startup
 
   openmu-startup:
-    image: munique/openmu
+    image: imri2000/openmu
     container_name: openmu-startup
     ports:
       - "127.0.0.1::8080"
@@ -35,6 +35,8 @@ services:
       # Optional base32 TOTP secret, if the bootstrap user should require a second factor.
       OPENMU_ADMIN_TOTP_SECRET: ${OPENMU_ADMIN_TOTP_SECRET:-}
       # website authenticates itself at the public API under /api.
+      ASPNETCORE_ENVIRONMENT: Production
+      RESOLVE_IP: "192.168.50.100"
     volumes:
       - adminpanel-keys:/app/data-protection-keys
     working_dir: /app/
